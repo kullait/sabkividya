@@ -1,0 +1,21 @@
+/* Class 5: multiplication */
+{
+const box2=(a,b)=>{const[p,q]=[a-a%10,a%10],[r,s]=[b-b%10,b%10],c=(x,y,w,h,f,t)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="var(--edge)" stroke-width="2.5"/>`+tx(x+w/2,y+h/2+6,t,17,'#23312c');return svg(300,190,tx(130,16,p,16)+tx(248,16,q,16)+tx(22,84,r,16)+tx(22,160,s,16)+c(46,26,170,100,F1,`${p*r}`)+c(216,26,66,100,F2,`${q*r}`)+c(46,126,170,56,'#a9c3b4',`${p*s}`)+c(216,126,66,56,'#e7c0b0',`${q*s}`),`a rectangle in four parts for ${a} times ${b}`)};
+const m2=(a,b,q)=>{const[r,s]=[b-b%10,b%10];return tq1(q||`${a} × ${b}`,a*b,[['Split the second number','',`${b} = ${r} + [${s}]`,'Tens and ones.'],[`Times ${r}`,`${a} × ${r/10}, then a 0.`,`${a} × ${r} = [${a*r}]`,`${a} × ${r/10} = ${a*r/10}`],[`Times ${s}`,'',`${a} × ${s} = [${a*s}]`,`${a-a%10} × ${s} and ${a%10} × ${s}`],['Add both','',`${a*r} + ${a*s} = [${a*b}]`,'Add.']])};
+kid('c5-dairy','The Dairy Farm','Cows, milk cans and packets: we multiply all day.',[
+kl('Tens times tens',[[big('20 × 30 = 600'),'2 × 3 = 6. One 0 from the 20, one 0 from the 30.'],[big('40 × 500 = 20,000'),'4 × 5 = 20. Then three zeros: one and two.'],[big('🥛 25 × 100'),'100 packets of ₹25 cost <b>₹2,500</b>.']],
+ [G.sort('What is the answer?',['1,200','12,000'],[['30 × 40',0],['300 × 40',1],['60 × 20',0],['20 × 600',1]],'Count the zeros.'),G.pick('50 × 60 = 3,000. Why three zeros?','',['5 × 6 = 30 already has one','You add one more'],'30, and two more zeros.','Look at 5 × 6.')],
+ n=>{const a=R(2,9),b=R(2,9),x=[10,100,10,1000][n%4],y=[10,10,100,1][n%4];return tq1(`${inr(a*x)} × ${b*y}`,a*b*x*y,[['Without the zeros','',`${a} × ${b} = [${a*b}]`,'Use the table.'],['Put all zeros back',`${String(x*y).length-1} zeros in all.`,`[${a*b*x*y}]`,`${a*b} and ${String(x*y).length-1} zeros.`]])},
+ 'Multiply without the zeros, then put all of them back.','A cow gives about 10 litres of milk a day. How much do 30 cows give in 30 days?',
+ [tq1('70 × 80',5600,[['Without the zeros','','7 × 8 = [56]','Use the table.'],['Put all zeros back','2 zeros in all.','[5600]','56 and 2 zeros.']])]),
+kl('Two digits times two digits',[[box2(23,14),'23 × 14 as a rectangle. Cut it into 4 easy parts: 200, 30, 80 and 12.'],[big('200 + 30 + 80 + 12 = 322'),'Add the four parts. Done!'],[big('23 × 10 + 23 × 4'),'Shorter, in two lines: 230 + 92 = <b>322</b>.']],
+ [G.pick('Which number is missing?',box2(34,12).replace('>40<','>?<'),['40','4','400'],'4 × 10 = 40.','Multiply the edges: 4 and 10.'),G.pick('A good guess for 48 × 21?','',['about 1,000','about 100','about 10,000'],'50 × 20 = 1000.','Round both.')],
+ n=>{const a=R(12,n<4?39:89),b=R(12,n<4?29:59);return a%10&&b%10?m2(a,b,n%3===2?`${b} farmers bring ${a} litres of milk each. How many litres is that?`.replace(/^/,''):''):m2(a-a%10+3,b-b%10+4)},
+ 'Times the tens, times the ones, then add.','How many hours are in one month of 30 days? Work out 24 × 30. And in 31 days?',
+ [m2(46,23)]),
+kl('Doubling and halving',[[side(grid(4,6,()=>F1,'4 rows of 6'),grid(2,12,()=>F1,'2 rows of 12')),'4 × 6 is the same as 2 × 12. One half, the other double. The answer <b>stays</b>.'],[big('16 × 25'),'8 × 50 = 4 × 100 = <b>400</b>. Now it is easy!'],[big('5 = half of 10'),'48 × 5: take 48 × 10 = 480, then half: <b>240</b>.']],
+ [G.pick('Which is the same as 14 × 5?','',['7 × 10','7 × 5','28 × 10'],'Half of 14, double of 5.','One half, the other double.'),G.sort('Is it 600?',['Yes','No'],[['12 × 50',0],['6 × 100',0],['24 × 50',1],['24 × 25',0]],'Halve and double.')],
+ n=>{const a=R(3,24)*4;return n%3===0?tq1(`${a} × 25`,25*a,[['Half and double','',`${a} × 25 = [${a/2}] × 50`,`Half of ${a}.`],['Once more','',`${a/2} × 50 = [${a/4}] × 100`,`Half of ${a/2}.`],['Easy now','',`${a/4} × 100 = [${25*a}]`,'Two zeros.']]):n%3===1?tq1(`${a} × 5`,5*a,[['Take 10 times','',`${a} × 10 = [${10*a}]`,'Put a 0.'],['Half of it','',`${10*a} ÷ 2 = [${5*a}]`,'Half.']]):tq1(`${a} × 50`,50*a,[['Half and double','',`${a} × 50 = [${a/2}] × 100`,`Half of ${a}.`],['Easy now','',`${a/2} × 100 = [${50*a}]`,'Two zeros.']])},
+ 'Halve one number, double the other. The answer stays.','What do 16 packets of ₹25 cost? Work it out in your head.',
+ [tq1('36 × 25',900,[['Half and double','','36 × 25 = [18] × 50','Half of 36.'],['Once more','','18 × 50 = [9] × 100','Half of 18.'],['Easy now','','9 × 100 = [900]','Two zeros.']])])]);
+}
