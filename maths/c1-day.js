@@ -1,4 +1,5 @@
 /* Class 1: time of day, days of the week, long and short time */
+{
 const DY=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const TD={morning:['🌅',['We wake up.','We brush our teeth after waking up.','The sun comes up.','We go to school.']],afternoon:['☀️',['We eat lunch.','We come home from school.','The sun is high in the sky.']],night:['🌙',['We go to sleep.','We see the moon and stars.','We eat dinner.']]};
 kid('c1-day','How do I Spend my Day?','What do you do first? What do you do last? Let’s look at your day.',[
@@ -14,3 +15,4 @@ kl('A long time or a short time',[[side(big('👏'),big('😴')),'One clap is ov
  [G.sort('Does it take a short time or a long time?',['Short','Long'],[['One jump',0],['Sleeping at night',1],['Switching on a light',0],['A day at school',1]],'Good thinking!'),G.order('Tap from the shortest time to the longest.',['One clap','Eating lunch','Sleeping at night'],'A clap is very short. A night is long.'),G.pick('Who reaches the tree first?',big('🐇 🐢 🌳'),['🐇','🐢'],'The rabbit is faster. It needs less time.','Who is faster?')],
  n=>{const s=['clapping one time','drinking a glass of water','closing the door','jumping one time'],l=['sleeping at night','a day at school','growing a tree','a long train ride'],a=pick(s),b=pick(l);return n%3===2?kq('Which one is faster?','',...[pick([['🚗','🐌'],['✈️','🚲'],['🐇','🐢'],['🚂','🐄']])],'The faster one needs less time.'):kq(`Which takes a ${n%3?'short':'long'} time?`,'',n%3?[a,b]:[b,a],`${a[0].toUpperCase()+a.slice(1)} is over quickly.`)},
  'Some things are over at once. Some things take a long time.','How many times can you jump while someone counts to 10? How many claps? Try it and count.')]);
+}

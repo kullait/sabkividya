@@ -1,4 +1,5 @@
 /* Class 1: equal groups and skip counting */
+{
 const grp=(e,g,k)=>side(...upto(g,()=>`<div style="border:3px solid var(--edge);border-radius:22px;padding:6px 10px">${em(e,k,k>3?Math.ceil(k/2):k)}</div>`));
 const GT=[['🧦',2,'socks','pairs'],['🍌',3,'bananas','bunches'],['🎈',4,'balloons','bunches'],['🍎',5,'apples','bags']],sk=(k,g)=>`Count in ${k}s: ${upto(g,i=>k*(i+1)).join(', ')}.`;
 kid('c1-times','How Many Times?','The same number again and again. Let’s count faster!',[
@@ -10,3 +11,4 @@ kl('Counting in 2s, 5s and 10s',[[grp('👀',4,1),'Each face has 2 eyes. Count i
  [G.line('Jump in twos. Go to 12.',2,20,2,12,'2, 4, 6, 8, 10, 12.',2),G.order('Count in fives.',['5','10','15','20','25'],'5, 10, 15, 20, 25.'),G.pick('4 hands. How many fingers?',big('🖐️🖐️🖐️🖐️'),['20','15','25'],'5, 10, 15, 20.','Count in fives, one jump for each hand.')],
  n=>{const k=[2,5,10][n%3],g=R(2,k===2?8:6);return n%2?nq(`Count in ${k}s: ${upto(g,i=>k*(i+1)).join(', ')}, ☐`,'',k*(g+1),`${k} more than ${k*g} is ${k*(g+1)}.`,1,99,k):nq(k===2?`${g} birds. Each has 2 legs. How many legs?`:k===5?`${g} hands. Each has 5 fingers. How many fingers?`:`${g} bundles. Each has 10 sticks. How many sticks?`,k===2?em('🐦',g):k===5?em('🖐️',g):tens(g,0),k*g,sk(k,g),1,99,k)},
  'Jump in twos, fives or tens. It is faster than counting one by one.','Count everyone’s shoes in twos. Count everyone’s fingers in fives, or in tens.')]);
+}

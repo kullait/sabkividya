@@ -1,4 +1,5 @@
 /* Class 1: adding and taking away up to 20 */
+{
 const V20=[['🥕','carrots'],['🍅','tomatoes'],['🌽','corn cobs'],['🥔','potatoes'],['🍆','brinjals']];
 const mk10=(a,b)=>{const x=Math.max(a,b),y=Math.min(a,b),t=x+y;return t>10&&x<10?`${x} needs ${10-x} more to make 10. Take it from the ${y}. Then ${t-10} are left. 10 and ${t-10} is ${t}.`:`Start at ${x} and count on ${y}: ${t}.`};
 const bk=(a,b)=>`Start at ${a} and count back ${b}: ${upto(b,i=>a-i-1).join(', ')}.`;
@@ -15,3 +16,4 @@ kl('Add or take away?',[[side(em('🍅',6),big('+'),em('🍅',4)),'“4 <b>more<
  [G.sort('Add or take away?',['Add','Take away'],[['3 more birds come.',0],['2 balloons fly away.',1],['We eat 4 apples.',1],['Sonu gets 5 more stickers.',0]],'You listened well.'),G.pick('9 goats are on the farm. 3 go home. Which sum fits?',em('🐐',9),['9 − 3','9 + 3','3 + 3'],'Goats go away, so there are fewer. 9 − 3 = 6.','Are there more goats or fewer now?'),G.pick('There are 7 eggs. The hen lays 2 more. Which sum fits?',em('🥚',7),['7 + 2','7 − 2','2 + 2'],'There are more eggs now. 7 + 2 = 9.','Are there more eggs or fewer now?')],
  n=>{const[e,w]=pick(V20),a=R(6,12),b=R(2,5),s=pick(['Noor','Kiran','Sonu','Jyoti']);return n%2?nq(`${s} has ${a} ${w} and picks ${b} more. How many are there now?`,em(e,a),a+b,`More come, so we add. ${a} + ${b} = ${a+b}.`,1,20):nq(`${s} has ${a} ${w} and gives ${b} to a friend. How many are left?`,em(e,a),a-b,`Some go away, so we take away. ${a} − ${b} = ${a-b}.`,1,20)},
  'If more come, add. If some go away, take away.','Tell small stories while you cook: “I had 8 onions. I used 3.” Your child says: add or take away? And how many?')]);
+}

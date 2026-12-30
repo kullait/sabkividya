@@ -1,4 +1,5 @@
 /* Class 1: money */
+{
 const pays=t=>{const o=[];for(const v of[50,20,10,5,2,1])while(t>=v){o.push(v);t-=v}return o},addUp=l=>{let s=0;return l.map(v=>s+=v).join(', ')};
 const MU=l=>l.map(v=>[v,mon(v),v+' rupees']);
 kid('c1-spend','How Much Can We Spend?','We go to the shop with coins and notes.',[
@@ -14,3 +15,4 @@ kl('Do I have enough?',[[side(money([10]),big('🍌 ₹6')),'You have 10 rupees.
  [G.sort('You have 10 rupees. Can you buy it?',['Yes','No'],[['🍌 ₹6',0],['⚽ ₹15',1],['✏️ ₹5',0],['🎁 ₹20',1],['🍬 ₹2',0]],'You can buy things that cost 10 rupees or less.'),G.pick('You pay with ₹10. The pencil costs ₹7. How much do you get back?',money([10]),['₹3','₹7','₹4'],'10 − 7 = 3.','Count on from 7 to 10.'),G.pick('You have ₹5. The kite costs ₹9. How much more do you need?',money([5]),['₹4','₹5','₹3'],'5 + 4 = 9.','Count on from 5 to 9.')],
  n=>{const p=R(2,9),h=pick([5,10]);return n%2?kq(`You have ₹${h}. A toy costs ₹${p}. Do you have enough?`,money([h]),h>=p?['Yes','No']:['No','Yes'],h>=p?`${h} is ${h===p?'the same as':'more than'} ${p}. You have enough.`:`${h} is less than ${p}. You need ${p-h} more.`):nq(`A toy costs ₹${p}. You pay with ₹10. How many rupees do you get back?`,money([10]),10-p,`Count on from ${p} to 10. That is ${10-p}.`,0,10)},
  'You have enough when your money is the same as the price, or more.','Go shopping together for one small thing. Your child looks at the price and asks: “Do we have enough?”')]);
+}

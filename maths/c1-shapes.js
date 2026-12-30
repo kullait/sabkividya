@@ -1,4 +1,5 @@
 /* Class 1: long and round things, roll and slide, first shapes */
+{
 const RD=['⚽','🍊','🏀','🌕'],LG=['✏️','🥖','🥢','🚂'];
 const SK=['circle','triangle','square','rectangle'],SC=['#d18c62','#6f8fae','#6a917d','#b57a8f','#e6c07a'],SW={circle:'A circle is round. It has no corners.',triangle:'A triangle has 3 corners and 3 sides.',square:'A square has 4 corners, and all 4 sides are the same length.',rectangle:'This rectangle has 4 corners. It is longer one way.'};
 const ramp=(e)=>svg(260,140,'<path d="M20 125H245L20 45Z" fill="#e6c07a" stroke="#8a6a45" stroke-width="3"/>'+`<text x="72" y="56" font-size="42" text-anchor="middle">${e}</text>`,'a thing on a slope');
@@ -15,3 +16,4 @@ kl('Circle, triangle, square and rectangle',[[shp('circle',SC[0],170),SW.circle]
  [G.sort('Which shape is it?',['Round','3 corners','4 corners'],[[shp('triangle'),1],[shp('circle'),0],[shp('square'),2],[shp('rectangle'),2]],'You know your shapes!'),G.pick('A slice of watermelon looks like this. Which shape is it?',big('🍉'),[shp('triangle'),shp('circle'),shp('square')],'It has 3 corners, like a triangle.','Count the corners.'),G.pick('Which shape does a door have?',big('🚪'),['rectangle','circle','triangle'],'A door has 4 corners and is longer one way.','A door has 4 corners.')],
  n=>{const k=SK[n%4],c=pick(SC);return n%3===0?kq(`Tap the ${k}.`,'',[k,...pick2(SK.filter(x=>x!==k))].map(x=>shp(x,c)),SW[k],`the ${k}`):n%3===1?kq('What is this shape called?',shp(k,c,150,k==='triangle'?R(-20,20):0),[k,...pick2(SK.filter(x=>x!==k))],SW[k]):kq('How many corners do you see?',shp(k,c,150),k==='circle'?['0','3','4']:k==='triangle'?['3','4','0']:['4','3','0'],SW[k])},
  'A circle has no corners. A triangle has 3. A square and a rectangle have 4.','Go on a shape walk at home. Find a circle, a triangle, a square and a rectangle. Draw round a glass and a box.')]);
+}

@@ -1,4 +1,5 @@
 /* Class 1: words for places and sizes */
+{
 const wh=(p,l)=>svg(200,150,({
  in:'<path d="M50 60h100l-10 80H60z" fill="#d18c62" stroke="#6b4a35" stroke-width="3"/><text x="100" y="66" font-size="52" text-anchor="middle">🐱</text><path d="M46 60h108l-10 80H56z" fill="#d18c62"/>',
  on:'<path d="M50 80h100v60H50z" fill="#d18c62" stroke="#6b4a35" stroke-width="3"/><text x="100" y="78" font-size="52" text-anchor="middle">🐱</text>',
@@ -23,3 +24,4 @@ kl('Bigger and smaller',[[side(sz('🐘',120),sz('🐱',50)),'The elephant is <b
  [G.order('Tap the animals from small to big.',['🐜','🐱','🐄','🐘'],'Ant, cat, cow, elephant. Each one is bigger.'),G.sort('Is it bigger or smaller than you?',['Smaller than me','Bigger than me'],[['🐭',0],['🏠',1],['🍎',0],['🚌',1]],'A mouse and an apple are smaller. A house and a bus are bigger.'),G.pick('Tap the biggest ball.','',[sz('⚽',104),sz('⚽',72),sz('⚽',46)],'That is the biggest one.','Look for the one that takes the most space.')],
  n=>{const e=THINGS[R(0,11)][0],a=['🐜','🐭','🐱','🐄','🐘'],i=R(0,3),j=R(i+1,4);return n%2?kq(`Tap the ${n%4===1?'smallest':'biggest'} one.`,'',(n%4===1?[46,72,104]:[104,72,46]).map(z=>sz(e,z)),`Look at all three. Which one is the ${n%4===1?'smallest':'biggest'}?`,`the ${n%4===1?'smallest':'biggest'} one`):kq(`Which real animal is ${n%4?'bigger':'smaller'}?`,'',(n%4?[a[j],a[i]]:[a[i],a[j]]),'Think of the real animals, not of the pictures.')},
  'Big and small are words for two things together. A cat is big for an ant and small for an elephant.','Put three spoons or three boxes in a row, from small to big. Then find something even bigger.')]);
+}

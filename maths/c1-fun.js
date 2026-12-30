@@ -1,4 +1,5 @@
 /* Class 1: tens and ones up to 99 */
+{
 const TU=[[10,tens(1,0),'ten'],[1,tens(0,1),'one']],shw={show:s=>tens(s.filter(i=>i===0).length,s.filter(i=>i===1).length)};
 const says=k=>{const t=Math.floor(k/10),o=k%10;return`${t} tens is ${t*10}. ${o?`${o} more makes ${k}.`:'There are no single ones.'}`};
 kid('c1-fun','Fun with Numbers','Big numbers are easy when you make bundles of ten.',[
@@ -14,3 +15,4 @@ kl('Which number is bigger?',[[side(cap(tens(4,2),'42'),cap(tens(2,7),'27')),'42
  [G.pick('Which number is bigger?','',['61','16'],'61 has 6 tens. 16 has 1 ten.','Look at the tens first.'),G.order('Tap from small to big.',['19','35','53','80'],'19, 35, 53, 80.'),G.pick('Which number is the smallest?','',['27','72','29'],'27 and 29 both have 2 tens. 7 is less than 9.','Look at the tens first, then at the ones.')],
  n=>{const a=R(11,98);let b;do b=n%2?Math.floor(a/10)*10+R(0,9):R(11,98);while(b===a);const x=Math.max(a,b),y=Math.min(a,b),s=Math.floor(x/10)===Math.floor(y/10);return kq(`Which number is ${n%4<2?'bigger':'smaller'}?`,'',(n%4<2?[x,y]:[y,x]).map(String),s?`The tens are the same. Look at the ones: ${x%10} is more than ${y%10}. So ${x} is bigger.`:`Look at the tens: ${Math.floor(x/10)} tens are more than ${Math.floor(y/10)} ${Math.floor(y/10)===1?'ten':'tens'}. So ${x} is bigger.`)},
  'Look at the tens first. If they are the same, look at the ones.','Each player draws two number cards from 1 to 9 and makes a two-digit number. The bigger number wins.')]);
+}

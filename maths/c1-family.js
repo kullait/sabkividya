@@ -1,4 +1,5 @@
 /* Class 1: long and short, measuring with hands, heavy and light */
+{
 const tall=(l,x='')=>svg(260,170,l.map(([h,c],i)=>`<g transform="translate(${40+i*(180/Math.max(1,l.length-1))} ${160-h})"><circle cx="0" cy="12" r="12" fill="#f0b48a" stroke="#6b4a35" stroke-width="2"/><rect x="-13" y="25" width="26" height="${h-25}" rx="9" fill="${c}" stroke="#6b4a35" stroke-width="2"/></g>`).join('')+ln(6,160,254,160),x||'people standing side by side');
 const hands=(n,l=0)=>svg(300,92,`<rect x="10" y="8" width="${n*34}" height="24" rx="6" fill="#d18c62" stroke="#6b4a35" stroke-width="2"/>`+upto(n,i=>`<text x="${27+i*34}" y="72" font-size="30" text-anchor="middle">✋</text>`).join(''),'a table edge with hands below it');
 const seesaw=(a,b,w)=>svg(260,150,`<path d="M130 88l-22 54h44z" fill="#8a6a45"/><g transform="rotate(${w<0?-12:w>0?12:0} 130 88)"><rect x="20" y="82" width="220" height="11" rx="5" fill="#d18c62" stroke="#6b4a35" stroke-width="2"/><text x="50" y="78" font-size="46" text-anchor="middle">${a}</text><text x="210" y="78" font-size="46" text-anchor="middle">${b}</text></g>`,'a see-saw with one thing on each side');
@@ -17,3 +18,4 @@ kl('Heavier and lighter',[[seesaw('🐘','🐱',-1),'The elephant goes down. It 
  n=>{const i=R(0,HV.length-2),j=R(i+1,HV.length-1),f=R(0,1),A=f?HV[i]:HV[j],B=f?HV[j]:HV[i];return n%2?kq('Which one is heavier?',seesaw(A,B,f?1:-1),[HV[j],HV[i]],'The heavier side goes down.'):kq('Which one is lighter?',seesaw(A,B,f?1:-1),[HV[i],HV[j]],'The lighter side goes up.')},
  'The heavier side goes down. The lighter side goes up.','Hold a potato in one hand and a spoon in the other. Which one is heavier? Try five pairs of things.')]);
 function sz2(z,e='✋'){return`<span style="font-size:${z}px;line-height:1.1">${e}</span>`}
+}

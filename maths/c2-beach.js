@@ -1,0 +1,18 @@
+/* Class 2: counting in groups up to 100 */
+{
+const sh=[['🐚','shells'],['🦀','crabs'],['⭐','starfish'],['🐟','fish'],['🥥','coconuts']];
+const heap=(e,n)=>`<div class="em" style="--n:7;font-size:26px">${upto(n,()=>`<span>${e}</span>`).join('')}</div>`;
+kid('c2-beach','A Day at the Beach','We are at the beach. There are so many shells! Let’s count them quickly.',[
+kl('Counting in tens',[[side(tens(1,0),big('10')),'We put ten sticks together. That is one bundle, <b>ten</b>.'],[side(tens(5,0),big('50')),'5 bundles: ten, twenty, thirty, forty, <b>fifty</b>.'],[tens(10,0),'10 bundles: sixty, seventy, eighty, ninety, <b>one hundred</b>! We write 100.']],
+ [G.line('Jump in tens. Go to 80.',10,100,10,80,'8 tens make 80.',10),G.order('Tap in counting order.',['60','70','80','90','100'],'Sixty, seventy, eighty, ninety, one hundred.'),G.build('Make 70 with bundles of ten.',[[10,tens(1,0),'ten']],70,'7 tens make 70.',{show:s=>tens(s.length,0)})],
+ n=>{const t=R(2,10);return n%2?nq('How many sticks are there?',tens(t,0),t*10,`Count in tens: ${upto(t,i=>10*(i+1)).join(', ')}.`,10,110,10):nq(`${t} bundles of ten. How many is that?`,'',t*10,`${t} tens make ${t*10}.`,10,110,10)},
+ 'Ten tens make one hundred.','Collect 100 of something small, like beans or pebbles. Put them in heaps of ten. How many heaps do you get?'),
+kl('Counting in groups',[[grp('🐚',4,2),'Shells in pairs. Count in twos: 2, 4, 6, <b>8</b>.'],[grp('⭐',3,5),'Groups of five: 5, 10, <b>15</b>.'],[grp('🥥',4,3),'Groups of three: 3, 6, 9, <b>12</b>.']],
+ [G.line('Jump in fives. Go to 35.',5,50,5,35,'7 jumps of 5 make 35.',5),G.order('Count in threes.',['3','6','9','12','15'],'3, 6, 9, 12, 15.'),G.pick('There are 24 shells. Which way is the fastest to count them?','',['In groups of ten','One by one','In twos'],'2 tens and 4 more. Very fast!','Which jump is the biggest?')],
+ n=>{const k=[2,5,3,4][n%4],g=R(2,k===2?8:k===5?6:5),[e,w]=pick(sh);return n<4?nq(`${g} groups of ${k}. How many ${w}?`,grp(e,Math.min(g,5),k),k*Math.min(g,5),`Count in ${k}s: ${upto(Math.min(g,5),i=>k*(i+1)).join(', ')}.`):nq(`Count in ${k}s: ${upto(3,i=>k*(g-1+i)).join(', ')}, ☐`,'',k*(g+2),`${k*(g+1)} and ${k} more is ${k*(g+2)}.`)},
+ 'Counting in groups is faster than counting one by one.','Count the steps of a staircase in twos. Say only every second number aloud: 2, 4, 6 …'),
+kl('Guess first, then count',[[heap('🐚',23),'How many shells? Don’t count yet. Just <b>guess</b>. 10? 20? 50?'],[side(cap(em('🐚',10),'10')),'This is what 10 looks like. Now look at the big heap again. It is about 2 of these.'],[side(em('🐚',10),em('🐚',10),em('🐚',3)),'Now count in tens: 10, 20, and 3 more: <b>23</b>. The guess “about 20” was good!']],
+ [G.pick('About how many fish are there? Guess!',heap('🐟',19),['About 20','About 5','About 50'],'There are 19. That is close to 20.','Find a group of 10 with your eyes. How many such groups?'),G.pick('Which heap has about 10?','',[heap('🦀',11),heap('🦀',28)],'11 is close to 10.','Think of your ten fingers.'),G.count('Tap 12 coconuts. Make one row of ten first.','🥥',12,20,'Ten and two more. That is 12.',{per:5})],
+ n=>{const k=pick([9,11,19,21,31,29]),r=Math.round(k/10)*10,[e,w]=pick(sh);return n%2?kq(`About how many ${w} are there?`,heap(e,k),[`About ${r}`,`About ${r+30}`,`About ${r===10?40:5}`],`There are ${k}. That is close to ${r}.`):nq(`Count the ${w}. How many are there?`,side(...upto(Math.floor(k/10),()=>em(e,10)),em(e,k%10)),k,`${Math.floor(k/10)} ${k<20?'ten':'tens'} and ${k%10} more make ${k}.`)},
+ 'A good guess is close, not perfect. Find a group of ten with your eyes.','Take a handful of rice or peanuts. Everyone guesses how many. Then count in tens. Who was closest?')]);
+}

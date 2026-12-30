@@ -1,4 +1,5 @@
 /* Class 1: first adding and taking away, up to 9 */
+{
 const on=(a,b)=>`Start at ${Math.max(a,b)} and count on ${Math.min(a,b)} more: ${upto(Math.min(a,b),i=>Math.max(a,b)+i+1).join(', ')}.`,back=(a,b)=>`Start at ${a} and count back ${b}: ${upto(b,i=>a-i-1).join(', ')}.`;
 const cover=(e,a,b)=>side(em(e,a),`<div class="big" style="background:var(--tint);border-radius:20px;padding:10px 26px">📦 ?</div>`);
 kid('c1-how-many','How Many?','Some things come together and some go away. How many are there now?',[
@@ -14,3 +15,4 @@ kl('How many are hiding?',[[em('🐱',7),'There are 7 cats.'],[cover('🐱',4,3)
  [G.pick('There are 5 fish. You see 2. How many are hiding?',cover('🐟',2),['3','2','5'],'2 + 3 = 5.','Count on from 2 to 5.'),G.pick('There are 8 balls. You see 5. How many are hiding?',cover('⚽',5),['3','4','2'],'5 + 3 = 8.','Count on from 5: 6, 7, 8.'),G.sort('Does it make 6?',['Yes, 6','No'],[['4 + 2',0],['5 + 1',0],['3 + 2',1],['3 + 3',0],['6 + 0',0]],'6 can be made in many ways.')],
  n=>{const[e,w]=pick(THINGS),t=R(4,9),a=R(1,t-1);return n%2?nq(`${a} + ☐ = ${t}`,'',t-a,`Count on from ${a} to ${t}: that is ${t-a}.`,0,9):nq(`There are ${t} ${w}. You see ${a}. How many are hiding?`,cover(e,a),t-a,`Count on from ${a} to ${t}: that is ${t-a}.`,0,9)},
  'To find the hidden part, count on from what you see.','Put 6 coins on the table and cover some with a cup. “How many are under the cup?” Lift the cup and check.')]);
+}

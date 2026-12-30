@@ -1,4 +1,5 @@
 /* Class 1: patterns */
+{
 const CH=[['🌼','🌺'],['🔴','🔵'],['⭐','🌙'],['🥭','🍌'],['🎈','🎁']],rep=(u,n)=>upto(n,i=>u[i%u.length]),row=l=>`<div class="big" style="letter-spacing:6px">${l.join('')} ❓</div>`;
 kid('c1-utsav','Utsav','A festival is coming! We make garlands and rangoli with patterns.',[
 kl('What comes next?',[[row(['🌼','🌺','🌼','🌺','🌼']),'Yellow, red, yellow, red, yellow … What comes next? <b>Red!</b>'],[row(['🔴','🔴','🔵','🔴','🔴']),'Red, red, blue, red, red … The part “red, red, blue” comes again and again. Next is <b>blue</b>.'],[big('👏 👏 👣 👏 👏 👣'),'You can make a pattern with sound too. Clap, clap, stamp! Try it.']],
@@ -9,3 +10,4 @@ kl('Number patterns',[[big('1 2 1 2 1 2'),'Numbers can make a pattern too: 1, 2,
  [G.pick('Which number comes next? 2, 4, 6, 8, ☐','',['10','9','12'],'Two more each time.','How much more is 4 than 2?'),G.pick('How many blocks does the next tower have?',side(em('🟦',1,1),em('🟦',2,1),em('🟦',3,1)).replace(/🟦/g,'🔷'),['4','5','3'],'One more each time.','1, 2, 3 …'),G.order('Go on in tens.',['10','20','30','40','50'],'Ten more each time.')],
  n=>{const d=[1,2,10,5][n%4],s=n%4===2?10:n%4===3?5:R(1,6),l=upto(4,i=>s+i*d);return n>5?(b=>nq(`Which number comes next? ${upto(4,i=>b-i).join(', ')}, ☐`,'',b-4,'Each number is one less. The pattern goes down.',0,20))(R(7,15)):nq(`Which number comes next? ${l.join(', ')}, ☐`,'',s+4*d,`Each number is ${d} more. ${s+3*d} and ${d} more is ${s+4*d}.`,1,60)},
  'Look how much each number changes. Then do the same again.','Look for patterns on a sari, a mat, a gate or floor tiles. Say the pattern aloud together.')]);
+}

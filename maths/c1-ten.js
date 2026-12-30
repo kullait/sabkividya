@@ -1,4 +1,5 @@
 /* Class 1: pairs that make 10, and numbers up to 20 */
+{
 const frame=(a,n=10,c='#d18c62')=>svg(230,98,upto(10,i=>{const x=7+(i%5)*44,y=7+(i>4?44:0);return`<rect x="${x}" y="${y}" width="42" height="42" rx="6" fill="var(--bg)" stroke="var(--edge)" stroke-width="2.5"/>`+(i<n?dot(x+21,y+21,15,i<a?c:'#6f8fae'):'')}).join(''),'a box with ten places');
 const two=(a)=>side(frame(10),frame(a));
 kid('c1-ten','Making 10','Ten is a very useful number. Look at your ten fingers!',[
@@ -14,3 +15,4 @@ kl('Numbers up to 20 in order',[[`<div class="nl">${upto(10,i=>`<button disabled
  [G.line('Hop the frog to 16.',10,20,10,16,'10 and 6 more. That is 16.'),G.order('Tap from small to big.',['9','12','15','20'],'9, 12, 15, 20.'),G.order('Count backwards from 20.',['20','19','18','17','16'],'20, 19, 18, 17, 16.')],
  n=>{const k=R(11,19);let b;do b=R(8,20);while(b===k);return[()=>nq(`Which number comes just after ${k}?`,'',k+1,`Count on: ${k}, ${k+1}.`,8,21),()=>nq(`Which number comes just before ${k}?`,'',k-1,`Count: ${k-1}, ${k}.`,8,21),()=>kq('Which number is bigger?','',[String(Math.max(k,b)),String(Math.min(k,b))],`When you count, ${Math.max(k,b)} comes after ${Math.min(k,b)}. So it is bigger.`),()=>nq(`Which number is missing? ${k-1}, ☐, ${k+1}`,'',k,`Count: ${k-1}, ${k}, ${k+1}.`,8,21)][n%4]()},
  'When you count, the number that comes later is bigger.','Look at a calendar. Find today. What is the date tomorrow? What was it yesterday?')]);
+}

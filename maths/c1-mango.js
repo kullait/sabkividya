@@ -1,4 +1,5 @@
 /* Class 1: the numbers from 0 to 9 */
+{
 const cnt=(n,w)=>`Tap or point to each one and count: ${upto(n,i=>i+1).join(', ')}. There are ${n}.`;
 const few=(lo,hi)=>n=>{const[e,w]=pick(THINGS),k=R(lo,hi);return n%3===2?kq(`Where do you see ${k}?`,'',[em(e,k),...near3(k,1,9).slice(1).map(x=>em(e,+x))],cnt(k),`the picture with ${k}`):nq(`How many ${w} do you see?`,em(e,k),k,cnt(k),1,9)};
 const fing=n=>['✊','☝️','✌️','','','🖐️'][n];
@@ -21,3 +22,4 @@ kl('Numbers in order',[[`<div class="nl">${upto(9,i=>`<button disabled>${i+1}</b
  [G.line('Hop the frog to number 7.',1,9,1,7,'7 comes after 6.'),G.order('Tap the numbers from small to big.',['2','4','6','9'],'2, 4, 6, 9. Each one is bigger.'),G.pick('Which number is missing? 5, 6, ☐, 8','',['7','4','9'],'After 6 comes 7.','Count on from 5.')],
  n=>{const k=R(2,8);return n%3===0?nq(`Which number comes just after ${k}?`,'',k+1,`Count on: ${k}, ${k+1}.`,1,9):n%3===1?nq(`Which number comes just before ${k}?`,'',k-1,`Count: ${k-1}, ${k}. So ${k-1} comes before ${k}.`,1,9):nq(`Which number is missing? ${k-1}, ☐, ${k+1}`,'',k,`Count: ${k-1}, ${k}, ${k+1}.`,1,9)},
  'Each number is one more than the number before it.','Write 1 to 9 on small pieces of paper and mix them. Put them in order together. Then turn one over: which one is hiding?')]);
+}
