@@ -119,3 +119,6 @@ button.ear{flex:none;width:58px;height:58px;padding:0;border-radius:50%;display:
 @media(max-width:760px){body.kid{padding-bottom:0}}
 .hsq{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;max-width:420px;margin:auto}.hsq span{display:grid;place-items:center;aspect-ratio:1;font-size:clamp(13px,3.7vw,17px);font-weight:600;border-radius:6px;background:var(--bg);border:1px solid var(--rule)}.hsq .on{background:#ebc866;color:#23312c}
 .thanks{padding:clamp(24px,4vw,44px);border-radius:24px;background:var(--tint)}.thanks p{max-width:62ch;font-size:20px;margin:0 0 14px}.thanks .ty{font:600 30px/1.2 var(--serif);margin:20px 0 0}
+.col{margin:6px auto;border-collapse:collapse;font-size:32px;font-weight:700;font-variant-numeric:tabular-nums}.col td{width:36px;text-align:center;padding:0 4px}.col .r td{border-top:3px solid var(--ink);text-align:right;letter-spacing:14px;padding-right:0}
+.cal{margin:auto;border-collapse:collapse;font-size:17px}.cal caption{font-weight:700;font-size:20px;padding:4px}.cal th{font-weight:600;font-size:14px;color:var(--soft);padding:4px 3px}.cal td{width:40px;height:34px;text-align:center;border:1px solid var(--rule)}.cal .on{background:#ebc866;color:#23312c;font-weight:700}
+.kid .step .eq{font-size:25px}.kid #fa .eq{font-size:28px}.kid input.blank{width:104px;height:60px;font-size:28px}
