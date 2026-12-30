@@ -1,0 +1,36 @@
+{
+const X2=`x${Q}`,q2=(a,b,c)=>`${a===1?'':a===-1?'−':m(a)}${X2}${b?` ${b<0?'−':'+'} ${Math.abs(b)===1?'':Math.abs(b)}x`:''}${c?' '+sg(c):''}`;
+const fq=(a,b,c)=>x=>a*x*x+b*x+c;
+const NZ=['0','1','2','3'];
+const G=[[x=>(x-2)*(x+3)/2,2],[x=>x*x/2+1,0],[x=>-((x-1)**2)/2,1],[x=>x*(x-3)*(x+3)/6,3],[x=>x-2,1],[x=>3,0],[x=>-(x+4)*(x-1)/2,2],[x=>(x+2)**2/2,1],[x=>(x+4)*(x+1)*(x-3)/8,3],[x=>-x*x/3-2,0],[x=>(x-1)*(x-5),2],[x=>x*x*x/8,1]];
+const see=i=>{const[f,n]=G[i%G.length];return ask('How many zeroes does this polynomial have?',NZ,n,[['What is a zero?','A value of x where y is 0. There the curve meets the x-axis (the flat line).','Look only at the flat axis'],['Count the meeting points',n===1&&i%G.length!==4?'Touching counts once.':'',`Number of points = [${n}]`,'Follow the axis from left to right.']],`The curve meets the x-axis ${n===1?'once':n===0?'nowhere':n+' times'}.`,{pic:plane(6,[['f',f]],`curve ${i%G.length}`)})};
+const zs=(p,q)=>{const b=-(p+q),c=p*q,[s,t]=p<=q?[p,q]:[q,p];return prob(`Find the zeroes of ${q2(1,b,c)}, the smaller one first.`,`[${m(s)}] and [${m(t)}]`,`${m(s)} and ${m(t)}`,[['Factorise',`Two numbers with product ${m(c)} and sum ${m(b)}.`,`[${m(-t)}] and [${m(-s)}]`,'Think of pairs. Smaller one first.'],['Write the brackets','',`(x ${sg(-t)})(x ${sg(-s)}) = 0`],['One bracket must be 0','The sign flips.',`x = [${m(s)}] or x = [${m(t)}]`,'Which x makes each bracket 0? Smaller one first.',plane(9,[['f',fq(1,b,c)],['p',s,0,''],['p',t,0,'']],'parabola')]],{trap:v=>v[0]===-t&&v[1]===-s?'Those are the numbers in the brackets. The zeroes have the opposite sign.':''})};
+const sp=(a,p,q)=>{const b=-a*(p+q),c=a*p*q;return prob(`Without finding the zeroes: what are the sum and the product of the zeroes of ${q2(a,b,c)}?`,`Sum [${m(p+q)}], product [${m(p*q)}]`,`Sum ${m(p+q)}, product ${m(p*q)}`,[['Read a, b and c','',`a = [${m(a)}], b = [${m(b)}], c = [${m(c)}]`,'Take the signs with you.'],['Sum = −b ÷ a','',`${m(-b)} ÷ ${br(a)} = [${m(p+q)}]`,'Change the sign of b, then divide.'],['Product = c ÷ a','',`${m(c)} ÷ ${br(a)} = [${m(p*q)}]`,'Divide.']],{trap:v=>v[0]===-(p+q)&&p+q?'The sum is −b ÷ a. Mind the minus.':''})};
+const mk=(s,p)=>prob(`Find the quadratic polynomial with sum of zeroes ${m(s)} and product ${m(p)}: ${X2} + ?x + ?`,`${X2} + [${m(-s)}]x + [${m(p)}]`,q2(1,-s,p),[['Use the pattern',`${X2} − (sum)x + (product)`,`Number with x: −(${m(s)}) = [${m(-s)}]`,'Change the sign of the sum.'],['Last number','',`Product = [${m(p)}]`,'Just copy it.']],{trap:v=>v[0]===s&&s?'Minus the sum!':''});
+const alt=(a,b,c,k)=>{const s=-b/a,p=c/a;return prob(`α and β are the zeroes of ${q2(a,b,c)}. Find ${k?`α${Q} + β${Q}`:`α + β + αβ`}.`,`[${m(k?s*s-2*p:s+p)}]`,m(k?s*s-2*p:s+p),[['Sum and product','',`α + β = [${m(s)}], αβ = [${m(p)}]`,'−b ÷ a and c ÷ a.'],k?[`Use (α + β)${Q}`,`α${Q} + β${Q} = (α + β)${Q} − 2αβ`,`${br(s)}${Q} − 2 × ${br(p)} = [${m(s*s-2*p)}]`,'Square, then subtract twice the product.']:['Add both','',`${m(s)} + ${br(p)} = [${m(s+p)}]`,'Add the two values.']])};
+chapter('c10-polynomials','Polynomials',10,2,'A curve crosses a line. Those crossing points tell you almost everything.',[
+les('Zeroes on a graph',Th('A curve crosses the flat axis at −2 and 3. How many zeroes?',['0','2','3'],1,'Each meeting point with the x-axis is a zero.',plane(6,[['f',x=>(x+2)*(x-3)/2]],'curve')),
+ P('This is the curve y = x² + c. You move it up and down with c. A zero is a place where the curve meets the flat axis. Below you read the zeroes.',{c:1},[['c','c',-5,3]],s=>plane(6,[['f',x=>x*x+s.c]],'curve')+`<p>Zeroes: <b>${s.c>0?0:s.c===0?1:2}</b></p>`,'The same curve can have 2, 1 or 0 zeroes.',[
+  ['Give it exactly one zero.',s=>s.c===0,'It just touches.','Put its lowest point on the axis.'],['Give it the zeroes −2 and 2.',s=>s.c===-4,'x² − 4.','2² = 4']]),
+ [see(0),see(2),see(3)],see,
+ ['Put your finger on the x-axis and move along it.',['Count crossings.','Count touches too.','Ignore the y-axis.'],see(8)],
+ ['Zeroes = where the graph meets the x-axis.','A degree n polynomial has at most n zeroes.'],'Where it cuts the y-axis is not a zero.','A ball’s path: the zeroes tell where it leaves and lands.','Draw a curve with 3 zeroes in one line.'),
+les('Finding the zeroes',Th('(x − 3)(x + 5) = 0. What are the zeroes?',['3 and −5','−3 and 5'],0,'x − 3 = 0 gives 3. x + 5 = 0 gives −5.'),
+ P('You choose the two places where the curve meets the flat axis. The line below shows the polynomial that belongs to it.',{p:-1,q:2},[['p','First zero',-5,5],['q','Second zero',-5,5]],s=>plane(6,[['f',x=>(x-s.p)*(x-s.q)],['p',s.p,0,''],['p',s.q,0,'']],'parabola')+eqn(q2(1,-(s.p+s.q),s.p*s.q)),'The zeroes decide the polynomial.',[
+  ['Make x² − 5x + 6.',s=>s.p+s.q===5&&s.p*s.q===6,'2 and 3.','Sum 5, product 6.'],['Make x² − 16.',s=>s.p*s.q===-16&&s.p+s.q===0,'−4 and 4.','Sum 0.']]),
+ [zs(2,3),zs(-3,-4),zs(-2,4)],()=>{let p,q;do{p=nz(-8,8);q=nz(-8,8)}while(p===q||p+q===0);return zs(p,q)},
+ ['Factorise, set each bracket to 0, check by putting back.',['Product = last number.','Sum = middle number.','The sign flips at the end.'],zs(-6,1)],
+ ['If (x − p)(x − q) = 0 then x = p or x = q.'],'(x + 4) gives −4, not 4.','Finding when a rocket lands.','Make a polynomial with zeroes at your age and your friend’s age.'),
+les('Sum and product of zeroes',Th('x² − 7x + 10 has the zeroes 2 and 5. Where do you see their sum?',['7: the middle number with the sign changed','10'],0,'2 + 5 = 7 and 2 × 5 = 10.'),
+ choose('For ax² + bx + c the sum of the zeroes is −b ÷ a. The product is c ÷ a. Decide which of them the given number is.',['Sum of the zeroes','Product of the zeroes'],'Sum = −b ÷ a. Product = c ÷ a.',[['For x² − 9x + 14: 14',1,'It is the last number.','2 × 7.'],['For x² − 9x + 14: 9',0,'2 + 7.','−(−9) = 9.'],['For 2x² + 6x − 8: −3',0,'−6 ÷ 2.','−b ÷ a.'],['For 2x² + 6x − 8: −4',1,'−8 ÷ 2.','c ÷ a.']]),
+ [sp(1,2,5),sp(2,-3,4),alt(1,-5,6,1)],i=>i%3===2?alt(1,nz(-8,8),nz(-9,9),R(0,1)):sp(nz(-3,4),nz(-6,6),nz(-6,6)),
+ ['Write a, b, c with their signs before anything else.',['α + β = −b ÷ a','αβ = c ÷ a','α² + β² = (α + β)² − 2αβ'],sp(3,1,-4)],
+ ['Sum = −b/a. Product = c/a.'],'The minus belongs only to the sum.','A fast check for your zeroes.','Check a friend’s zeroes without solving.'),
+les('Build it backwards',Th('Sum 3 and product −10. Which polynomial?',['x² − 3x − 10','x² + 3x − 10'],0,'x² − (sum)x + product.'),
+ P('You choose the sum and the product of the two zeroes. The polynomial is x² − (sum) x + (product). The curve shows where its zeroes are.',{s:0,p:0},[['s','Sum',-6,6],['p','Product',-9,9]],s=>plane(9,[['f',x=>x*x-s.s*x+s.p]],'parabola')+eqn(q2(1,-s.s,s.p)),'Any sum and product give one curve.',[
+  ['Make the polynomial with zeroes 1 and 4.',s=>s.s===5&&s.p===4,'x² − 5x + 4.','1 + 4 and 1 × 4'],['Make the one with zeroes −3 and 3.',s=>s.s===0&&s.p===-9,'x² − 9.','−3 + 3 = 0']]),
+ [mk(3,-10),mk(-5,6),mk(4,1)],()=>mk(R(2,12)*pick([-1,1]),nz(-20,20)),
+ ['One line only.',['x² − (sum)x + (product)','You may multiply it by any number (not 0).'],mk(-2,-15)],
+ ['x² − (α + β)x + αβ'],'Forgetting the minus in front of the sum is the most common mistake here.','Designers build curves through chosen points.','Choose two zeroes and let a friend find them from your polynomial.')
+],{keys:'text'});
+}
