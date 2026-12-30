@@ -28,7 +28,7 @@ read();$('q').value=s.q;
 // the class buttons and the six lines
 $('cl').innerHTML=CLASSES.map(c=>`<button data-c="${c}" aria-label="Class ${c}">${c}</button>`).join('');
 $('cl').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.q=s.t=s.d='';$('q').value='';s.c=+b.dataset.c;change();$('lessons').scrollIntoView({block:'start'});$('c'+s.c).focus({preventScroll:true})};
-$('lines').innerHTML=LINES.map(([k,n,ts,p])=>{const l=all.filter(x=>ts.includes(x.t)),d=l.filter(x=>saved[x.k].done[x.i]||saved[x.k].done.c>=9).length;return`<a href="path.html#${k}" data-t="${k}"><b>${n}</b><div class="bar2"><u></u><i style="width:${d?Math.max(6,Math.round(d/l.length*100)):0}%"></i></div><small><span>${p}</span><span>${d} of ${l.length}</span></small></a>`}).join('');
+$('lines').innerHTML=LINES.map(([k,n,ts,p])=>{const l=all.filter(x=>x.c>2&&ts.includes(x.t)),d=l.filter(x=>saved[x.k].done[x.i]||saved[x.k].done.c>=9).length;return`<a href="path.html#${k}" data-t="${k}"><b>${n}</b><div class="bar2"><u></u><i style="width:${d?Math.max(6,Math.round(d/l.length*100)):0}%"></i></div><small><span>${p}</span><span>${d} of ${l.length}</span></small></a>`}).join('');
 const last=DATA.filter(r=>saved[r[0]].l>=0&&saved[r[0]].l<r[7].length).sort((a,b)=>(saved[b[0]].at||0)-(saved[a[0]].at||0))[0];
 if(last)$('cont').innerHTML=`<a href="${last[0]}.html#${saved[last[0]].l+1}"><span>Continue where you stopped</span><b>${esc(last[7][saved[last[0]].l][1])}</b></a>`;
 $('q').oninput=e=>{s.q=e.target.value;change();if(s.q.length===2||s.q.length===3)$('n').scrollIntoView({block:'nearest'})};

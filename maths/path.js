@@ -1,4 +1,4 @@
-/* Learning path: one line at a time, chapter by chapter from Class 6 to exam questions, and a short check that finds the first stop. */
+/* Learning path: one line at a time, chapter by chapter from Class 3 to exam questions, and a short check that finds the first stop. */
 {
 const $=i=>document.getElementById(i),app=$('app'),KEY='maths:path',LV={E:'Easy',M:'Medium',H:'Hard'};
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
