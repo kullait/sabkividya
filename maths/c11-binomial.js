@@ -1,0 +1,27 @@
+/* Class 11: binomial theorem */
+{
+const row=n=>upto(n+1,r=>nCr(n,r)),tri=(n,hi=-1)=>svg(320,30*(n+1)+10,upto(n+1,i=>row(i).map((v,j)=>`<circle cx="${160+(j-i/2)*36}" cy="${20+i*30}" r="14" fill="${i===hi?F1:'none'}" stroke="var(--line)"/>`+tx(160+(j-i/2)*36,25+i*30,v,13,i===hi?'#14213d':'var(--ink)')).join('')).join(''),'Pascal triangle');
+const pas=i=>{const n=R(4,9),r=R(1,n-1);return i%3===0?pq(`Two neighbours in row ${n} of Pascal’s triangle are ${nCr(n,r-1)} and ${nCr(n,r)}. Which number stands below them?`,`[${nCr(n+1,r)}]`,[['Add the two above','',`${nCr(n,r-1)} + ${nCr(n,r)} = [${nCr(n+1,r)}]`,'Add.']]):i%3===1?pq(`What is the sum of all numbers in row ${n} of Pascal’s triangle? (Row 0 is just 1.)`,`[${2**n}]`,[['Each row doubles the one before','',`2${us(n)} = [${2**n}]`,'1, 2, 4, 8, 16 …']]):pq(`How many terms does (a + b)${us(n)} have?`,`[${n+1}]`,[['The powers of b','',`They go from 0 to ${n}`],['Count','',`${n} + 1 = [${n+1}]`,'0 counts too.']],{trap:v=>v[0]===n?'The power 0 counts too.':''})};
+const ex=(a,b,n)=>{const c=upto(n+1,r=>nCr(n,r)*a**(n-r)*b**r);return pq(`Expand (${lin(a,b)})${us(n)}.`,c.map((v,r)=>`${r?(v<0?'− ':'+ '):''}[${r?Math.abs(v):m(v)}]${n-r?' x':''}${n-r>1?us(n-r):''}`).join(' '),[['Write the row of Pascal’s triangle','',row(n).map(v=>`[${v}]`).join(' '),`Row ${n}.`],...c.map((v,r)=>[`Term ${r+1}`,r%2&&b<0?'An odd power of a negative number is negative.':'',`${nCr(n,r)} × ${a**(n-r)} × ${br(b**r)} = [${m(v)}]`,`Power of ${a}: ${n-r}, power of ${m(b)}: ${r}.`])],{trap:v=>v.some((x,r)=>x===nCr(n,r)&&Math.abs(c[r])!==x)?'Did you also raise the numbers to the power?':''})};
+const co=(a,b,n,r)=>{const v=nCr(n,r)*a**(n-r)*b**r;return pq(`Find the number in front of x${n-r>1?us(n-r):''} in (${lin(a,b)})${us(n)}.`,`[${m(v)}]`,[['Which term?',`x to the power ${n-r}, so ${m(b)} to the power ${r}.`,`${us(n)}C${'₀₁₂₃₄₅₆₇'[r]} = [${nCr(n,r)}]`,'Look in Pascal’s triangle.'],['The powers','',`${a}${us(n-r)} = [${a**(n-r)}] and (${m(b)})${us(r)} = [${m(b**r)}]`,'Watch the sign.'],['Multiply','',`${nCr(n,r)} × ${a**(n-r)} × ${br(b**r)} = [${m(v)}]`,'Multiply all three.']])};
+const big=(b,d,n)=>{const v=(b+d)**n,c=upto(n+1,r=>nCr(n,r)*b**(n-r)*d**r);return pq(`Work out ${b+d}${us(n)} without a calculator.`,`[${v}]`,[['Split the number','',`${b+d} = ${b} ${sg(d)}`],...c.map((x,r)=>[`Term ${r+1}`,'',`${nCr(n,r)} × ${r===n?'':inr(b**(n-r))+' × '}${br(d**r)} = [${m(x)}]`,'Multiply.']),['Add them all','',`[${v}]`,'Add the plus ones, subtract the minus ones.']])};
+chapter('c11-binomial','Binomial Theorem',11,7,'(a + b)² you know. What about (a + b)¹⁰? There is a beautiful pattern.',[
+les('Pascal’s triangle',Th('The rows start 1, then 1 1, then 1 2 1, then 1 3 3 1. What comes next?',['1 4 4 1','1 4 6 4 1','1 5 5 1'],1,'Each number is the sum of the two above it. 1 + 3 = 4, 3 + 3 = 6.'),
+ P('Choose a row. The yellow row gives the numbers in (a + b)ⁿ.',{n:2},[['n','Row',0,7]],s=>tri(7,s.n)+eqn(`Sum of row ${s.n}: ${2**s.n}`),'Each number is the sum of the two above. The sum of row n is 2ⁿ.',[
+  ['Find the row with the sum 32.',s=>s.n===5,'2⁵ = 32.','2, 4, 8, 16 …'],['Find the row with 35 in it.',s=>s.n===7,'⁷C₃ = 35.','Look near the bottom.']]),
+ [pas(0),pas(1),pas(2)],pas,
+ ['Write the triangle at the edge of your paper.',['Row n: ⁿC₀, ⁿC₁, …, ⁿCₙ','Start and end are always 1.'],pas(0)],
+ ['Add two neighbours to get the number below.'],'The top row is row 0, not row 1.','In India Pingala’s work on verse led to this triangle long before Pascal.','Write the first 8 rows. Colour the odd numbers. What do you see?'),
+les('Expanding a power',Th('What is (x + 1)³?',['x³ + 1','x³ + 3x² + 3x + 1','3x + 3'],1,'Row 3 of the triangle: 1, 3, 3, 1.'),
+ P('(x + b)³ with your b. Watch every term.',{b:1},[['b','b',-4,4]],s=>eqn(`(x ${sg(s.b)})³ =`)+eqn(pl([1,3*s.b,3*s.b**2,s.b**3])),'Powers of x go down, powers of b go up. In front stand the numbers of the triangle.',[
+  ['Make the last number 27.',s=>s.b===3,'3³ = 27.','Which number to the power 3 is 27?'],['Make the number in front of x² equal to −6.',s=>s.b===-2,'3 × (−2) = −6.','3 × b']]),
+ [ex(1,2,3),ex(2,-1,3),co(2,3,5,2)],i=>i%2?co(R(1,3),nz(-3,3),R(4,7),R(1,3)):ex(R(1,3),nz(-3,3),i%4?3:R(3,4)),
+ ['Make a table: triangle number × power of a × power of b.',['Powers add up to n in every term.','n + 1 terms.','Negative b: signs go + − + −.'],ex(1,-3,4)],
+ ['(a + b)ⁿ = ⁿC₀aⁿ + ⁿC₁aⁿ⁻¹b + … + ⁿCₙbⁿ'],'(2x)³ = 8x³. The 2 gets the power too.','Compound interest and probability.','Expand (x + 2)⁴ and test it with x = 1.'),
+les('Quick powers of big numbers',Th('99³ is near 100³. What is it exactly?',['970,299','999,999','997,000'],0,'(100 − 1)³ = 10,00,000 − 30,000 + 300 − 1 = 9,70,299.'),
+ P('(100 + d)²: move d and watch the three terms.',{d:0},[['d','d',-9,9]],s=>eqn(`${100+s.d}² = 10000 ${sg(200*s.d)} ${sg(s.d*s.d)}`)+eqn(`= ${inr((100+s.d)**2)}`),'The big number stays easy. Only the small rest needs work.',[
+  ['Find 104².',s=>s.d===4,'10000 + 800 + 16.','100 + 4'],['Find 97².',s=>s.d===-3,'10000 − 600 + 9.','100 − 3']]),
+ [big(100,1,3),big(100,-2,2),big(10,1,4)],i=>big(pick([10,100,20,50]),nz(-3,3),i%2?2:3),
+ ['Split into a round number and a small one.',['Bracket the negative number.','Line up the zeros when you add.'],big(100,-1,3)],
+ ['99 = 100 − 1, 102 = 100 + 2'],'(−1)³ = −1 but (−1)² = 1.','Estimating growth: 1.01¹² is a little more than 1.12.','Work out 101⁴ and look at the digits. Do you know them?')]);
+}
