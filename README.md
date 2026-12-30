@@ -1,6 +1,6 @@
 # Sabki Vidya
 
-Free, interactive lessons. The first subject is maths, for Classes 6 to 10. No sign-up, no ads, and nothing is locked.
+Free, interactive lessons. The first subject is maths, for Classes 1 and 6 to 10. No sign-up, no ads, and nothing is locked.
 
 **Open the site: https://kullait.github.io/sabkividya/**
 

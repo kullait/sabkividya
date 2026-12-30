@@ -13,7 +13,7 @@ const write=()=>{const p=new URLSearchParams();for(const k of ['q','c','t','d','
 const link=(l,sub)=>`<a class="les" href="${l.k}.html#${l.i+1}"><span><b>${esc(l.name)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>${saved[l.k].done[l.i]?'<span class="ok">Done</span>':''}${lev(l.d)}</a>`;
 function draw(){
  const find=!!(s.q.trim()||s.d),res=find?findLessons(all,s.q,{c:s.c,t:s.t,d:s.d}):DATA.filter(r=>(!s.c||r[2]===s.c)&&(!s.t||r[5]===s.t)),show=s.all?res:res.slice(0,FIRST);
- $('cls').innerHTML=[0,6,7,8,9,10].map(c=>`<button id="c${c}" data-c="${c}" aria-pressed="${c===s.c}"${c?` aria-label="Class ${c}"`:' aria-label="All classes"'}>${c||'All'}</button>`).join('');
+ $('cls').innerHTML=[0,...CLASSES].map(c=>`<button id="c${c}" data-c="${c}" aria-pressed="${c===s.c}"${c?` aria-label="Class ${c}"`:' aria-label="All classes"'}>${c||'All'}</button>`).join('');
  $('t').value=s.t;$('d').value=s.d;$('clear').hidden=!(s.q||s.c||s.t||s.d);
  $('n').textContent=find?(!res.length?'No lesson found. Try a shorter word, or clear the filters.':res.close?'No exact match. These lessons are the closest.':count(res.length,'lesson')):`${count(res.length,'chapter')}, ${count(res.reduce((a,r)=>a+r[7].length,0),'lesson')}`;
  // exam topics that fit every word typed
@@ -26,7 +26,7 @@ function draw(){
 const change=()=>{s.all=false;s.open='';write();draw()};
 read();$('q').value=s.q;
 // the class buttons and the six lines
-$('cl').innerHTML=[6,7,8,9,10].map(c=>`<button data-c="${c}" aria-label="Class ${c}">${c}</button>`).join('');
+$('cl').innerHTML=CLASSES.map(c=>`<button data-c="${c}" aria-label="Class ${c}">${c}</button>`).join('');
 $('cl').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.q=s.t=s.d='';$('q').value='';s.c=+b.dataset.c;change();$('lessons').scrollIntoView({block:'start'});$('c'+s.c).focus({preventScroll:true})};
 $('lines').innerHTML=LINES.map(([k,n,ts,p])=>{const l=all.filter(x=>ts.includes(x.t)),d=l.filter(x=>saved[x.k].done[x.i]||saved[x.k].done.c>=9).length;return`<a href="path.html#${k}" data-t="${k}"><b>${n}</b><div class="bar2"><u></u><i style="width:${d?Math.max(6,Math.round(d/l.length*100)):0}%"></i></div><small><span>${p}</span><span>${d} of ${l.length}</span></small></a>`}).join('');
 const last=DATA.filter(r=>saved[r[0]].l>=0&&saved[r[0]].l<r[7].length).sort((a,b)=>(saved[b[0]].at||0)-(saved[a[0]].at||0))[0];

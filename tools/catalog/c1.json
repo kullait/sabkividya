@@ -1,0 +1,13 @@
+[["c1-cat",1,"Finding the Furry Cat!","Shapes","position inside outside on under near far big small",[["E","In, on and under"],["E","Near and far, above and below"],["E","Bigger and smaller"]]],
+["c1-shapes",2,"What is Long? What is Round?","Shapes","round long roll slide circle triangle square rectangle",[["E","Long things and round things"],["E","Roll or slide"],["E","Circle, triangle, square and rectangle"]]],
+["c1-mango",3,"Mango Treat","Numbers","counting numbers 1 to 9 zero more less",[["E","Counting 1 to 5"],["E","Counting 6 to 9"],["E","Zero means nothing"],["E","More, fewer and the same"],["E","Numbers in order"]]],
+["c1-ten",4,"Making 10","Numbers","ten bonds numbers 10 to 20",[["E","Pairs that make 10"],["E","Ten and some more"],["M","Numbers up to 20 in order"]]],
+["c1-how-many",5,"How Many?","Numbers","addition subtraction add take away plus minus",[["E","Putting together"],["E","Taking away"],["M","How many are hiding?"]]],
+["c1-farm",6,"Vegetable Farm","Numbers","addition subtraction up to 20",[["M","Adding up to 20"],["M","Taking away up to 20"],["M","Add or take away?"]]],
+["c1-family",7,"Lina’s Family","Measuring and maps","measurement long short tall heavy light",[["E","Longer, shorter and taller"],["M","Measuring with hands and feet"],["E","Heavier and lighter"]]],
+["c1-fun",8,"Fun with Numbers","Numbers","tens and ones numbers 21 to 99 place value",[["M","Tens and ones"],["M","Before, after and between"],["M","Which number is bigger?"]]],
+["c1-utsav",9,"Utsav","Algebra","patterns repeating festival",[["E","What comes next?"],["M","Number patterns"]]],
+["c1-day",10,"How do I Spend my Day?","Measuring and maps","time morning night days of the week",[["E","Morning, afternoon and night"],["E","Days of the week"],["E","A long time or a short time"]]],
+["c1-times",11,"How Many Times?","Numbers","multiplication equal groups skip counting",[["M","Equal groups"],["M","Counting in 2s, 5s and 10s"]]],
+["c1-spend",12,"How Much Can We Spend?","Numbers","money coins notes rupees",[["E","Coins and notes"],["M","Making an amount"],["M","Do I have enough?"]]],
+["c1-toys",13,"So Many Toys","Data and chance","data sorting counting chart",[["E","Sort and count"],["M","Reading a picture chart"]]]]

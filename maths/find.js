@@ -11,7 +11,7 @@ const stem=w=>w.length>4?w.replace(/(ies|es|s)$/,m=>m==='ies'?'y':''):w;
 const hit=(w,words)=>{let r=0;for(const x of words){if(x===w||stem(x)===stem(w))return 3;if(w.length>1&&x.startsWith(stem(w)))r=Math.max(r,2);else if(w.length>4&&near(stem(w),stem(x)))r=Math.max(r,1)}return r};
 // each lesson: {c class, t topic group, d difficulty, name, title, chapter, keys}
 function findLessons(all,q,f){
- let cls=f.c;let text=plain(q).replace(/\b(?:class|grade|std|standard) ?(6|7|8|9|10)(?:th)?\b/g,(m,n)=>{cls=cls||+n;return ' '});let level=f.d;
+ let cls=f.c;let text=plain(q).replace(/\b(?:class|grade|std|standard) ?(1[0-2]|[1-9])(?:st|nd|rd|th)?\b/g,(m,n)=>{cls=cls||+n;return ' '});let level=f.d;
  text=text.replace(/\b(easy|medium|hard)\b/g,(m,d)=>{level=level||d[0].toUpperCase();return ' '});
  const words=text.split(' ').map(w=>w in alias?alias[w]:w).filter(Boolean);
  const run=all_=>{const out=[];

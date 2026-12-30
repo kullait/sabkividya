@@ -4,7 +4,7 @@ const $=i=>document.getElementById(i),GAP=[1,3,7,16,35],NEW=12,KEY='maths:cards'
 const d=new Date(),today=Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5); // local date as a day number
 let box={};try{box=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(box))}catch(e){}};
-const all=DATA.flatMap(r=>CARDS[r[0]].flatMap((l,i)=>l.map(([q,a],n)=>({id:r[0]+'/'+i+'/'+n,k:r[0],c:r[2],chapter:r[4],lesson:r[7][i][1],i,q,a}))));
+const all=DATA.filter(r=>CARDS[r[0]]).flatMap(r=>CARDS[r[0]].flatMap((l,i)=>l.map(([q,a],n)=>({id:r[0]+'/'+i+'/'+n,k:r[0],c:r[2],chapter:r[4],lesson:r[7][i][1],i,q,a}))));
 const count=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 let list=[],done=0,known=0,total=0,open=false;
 const chapters=()=>{$('k').innerHTML='<option value="">All chapters</option>'+DATA.filter(r=>r[2]===+$('c').value).map(r=>`<option value="${r[0]}">${r[4]}</option>`).join('')};
@@ -21,7 +21,7 @@ function mark(ok){const x=list.shift(),b=box[x.id]?.[0]??0;if(ok){if(!x.missed)k
  save();open=false;draw(true)}
 $('c').onchange=()=>{chapters();start()};$('k').onchange=()=>start();
 let want=location.hash.slice(1),at='';try{want=want||localStorage.getItem('maths:deck')||'';localStorage.removeItem('maths:deck');at=localStorage.getItem('maths:cards-at')||''}catch(e){}
-const r=DATA.find(r=>r[0]===want),[c0,k0]=r?[r[2],r[0]]:at.split('/');if(c0)$('c').value=c0;chapters();if(k0)$('k').value=k0;if(!$('c').value||$('k').selectedIndex<0){$('c').value='6';chapters()}start();
+const r=DATA.find(r=>r[0]===want&&CARDS[want]),[c0,k0]=r?[r[2],r[0]]:at.split('/');if(c0)$('c').value=c0;chapters();if(k0)$('k').value=k0;if(!$('c').value||$('k').selectedIndex<0){$('c').value='6';chapters()}start();
 // Anki files: a plain link on a normal website or from a folder; inside Claude only where saving a file is allowed
 const file=c=>`anki/maths-class-${c}.apkg`,decks=dl=>{$('anki').hidden=false;$('decks').innerHTML=[6,7,8,9,10].map(c=>`<a class="b" href="${file(c)}" data-c="${c}" download>Class ${c}</a>`).join('');
  if(dl)$('decks').onclick=async e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('dm').textContent='Getting the deck.';try{const f=await fetch(file(a.dataset.c));if(!f.ok)throw 0;await dl.save({filename:`maths-class-${a.dataset.c}.apkg`,data:await f.blob()});$('dm').textContent=''}catch(x){$('dm').textContent='The deck was not saved. You can still use the cards on this page.'}}};

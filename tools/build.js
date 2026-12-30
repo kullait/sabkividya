@@ -3,20 +3,24 @@
 const fs=require('fs'),vm=require('vm'),path=require('path'),ROOT=path.join(__dirname,'..')+'/',R=ROOT+'maths/';
 const S=JSON.parse(fs.readFileSync(ROOT+'site.json','utf8')),OLD=JSON.parse(fs.readFileSync(ROOT+'tools/applied.json','utf8')),SITE=S.address,NAME=S.name;if(!SITE.endsWith('/'))throw Error('The address must end with /');
 const BASE=SITE+'maths/';
+// "Classes 1 and 6 to 10": the classes that are there now
+const CL=vm.runInNewContext(fs.readFileSync(R+'data.js','utf8')+';CLASSES'),run=[];for(const c of CL){const l=run.at(-1);if(l&&l[1]===c-1)l[1]=c;else run.push([c,c])}
+S.span='Classes '+run.map(([a,b])=>a===b?a:b===a+1?`${a} and ${b}`:`${a} to ${b}`).join(', ').replace(/, ([^,]*)$/,' and $1');
 // a new name, repository or address: replace the old one everywhere (tools/applied.json remembers what the pages have now)
 const html=s=>s.replace(/&/g,'&amp;');
+for(const f of['README.md','maths/index.html','maths/support.html'])if(OLD.span&&OLD.span!==S.span)fs.writeFileSync(ROOT+f,fs.readFileSync(ROOT+f,'utf8').replaceAll(OLD.span,S.span));
 for(const d of[ROOT,R])for(const f of fs.readdirSync(d))if(/\.(html|js|md)$|^LICENSE$/.test(f)){const p=d+f,t=fs.readFileSync(p,'utf8');let n=t;for(const k of['repo','address','name'])if(S[k]!==OLD[k])n=n.replaceAll(html(OLD[k]),()=>html(S[k])).replaceAll(OLD[k],()=>S[k]);if(n!==t)fs.writeFileSync(p,n)}
 const DATA=vm.runInNewContext(fs.readFileSync(R+'data.js','utf8')+';DATA'),LINES={};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'),n=DATA.length,les=DATA.reduce((a,r)=>a+r[7].length,0);
-const P={'index.html':[''+NAME+': free maths lessons for Classes 6 to 10',`Free interactive maths for Classes 6 to 10: ${n} chapters and ${les} lessons. Guess first, play with the idea, see it solved step by step, then practise.`],
+const P={'index.html':[''+NAME+': free maths lessons for '+S.span,`Free interactive maths for ${S.span}: ${n} chapters and ${les} lessons. Guess first, play with the idea, see it solved step by step, then practise.`],
 'path.html':['Maths learning path from the basics to exams | '+NAME,'Six lines from easy to advanced maths: numbers, fractions, algebra, shapes, measuring and data. A short check finds your first lesson.'],
 'exams.html':['Maths for competitive exams: practice and timed tests | '+NAME,'Free maths practice for exams such as NMMS, Sainik School, SSC CGL and railway jobs. Quick methods, explained mistakes and timed tests.'],
-'practise.html':['Practise maths: puzzles, flashcards, worksheets | '+NAME,'Hard puzzles, real uses of maths, flashcards, worksheets with answers and timed tests for Classes 6 to 10. Free, no sign-up.'],
-'guide.html':['Maths guide for parents and teachers | '+NAME,'Help a child with maths in ten minutes a day, or plan a 40 minute lesson. New questions with answers for every chapter of Classes 6 to 10.'],
+'practise.html':['Practise maths: puzzles, flashcards, worksheets | '+NAME,'Hard puzzles, real uses of maths, flashcards, worksheets with answers and timed tests. Free, no sign-up.'],
+'guide.html':['Maths guide for parents and teachers | '+NAME,'Help a child with maths in ten minutes a day, or plan a 40 minute lesson. New questions with answers for every chapter.'],
 'applied.html':['Where maths is used in real life | '+NAME,'Real uses of school maths, each with its source and a question to solve, for every chapter of Classes 6 to 10.'],
 'cards.html':['Maths flashcards for Classes 6 to 10 | '+NAME,'Free maths flashcards for every chapter of Classes 6 to 10, on the site or as Anki decks.'],
 'challenge.html':['Class challenge: hard maths puzzles | '+NAME,'Hard maths puzzles with hints and full solutions, and a race against your best time, for Classes 6 to 10.'],
-'sheet.html':['Maths worksheets with answers | '+NAME,'Make a new maths worksheet with an answer key for any chapter of Classes 6 to 10. Print it for free.'],
+'sheet.html':['Maths worksheets with answers | '+NAME,'Make a new maths worksheet with an answer key for any chapter. Print it for free.'],
 'support.html':['Support '+NAME,'Every lesson is free and stays free. You can share the site, or give something back with UPI.']};
 const list={};
 for(const [k,,c,no,name,topic,,ls] of DATA){P[k+'.html']=[`${name}, Class ${c} maths | ${NAME}`,`${name}, Class ${c} ${no}: ${ls.map(l=>l[1]).join(', ')}. Free lessons with games, solved examples and practice.`];
