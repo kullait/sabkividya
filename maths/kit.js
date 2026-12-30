@@ -5,12 +5,13 @@ const hasBlank=s=>/\[−?\d/.test(s);
 // One step: title, explanation, line with [blanks], help after a wrong answer, picture
 const S=(t,x,e,help='Read the step again, slowly.',pic='')=>({t,x,e,help,pic});
 const W=(e,x,help='Look at the line above.')=>({e,x,help});
-const short=st=>st.filter(s=>hasBlank(s.e)).map(s=>({...W(s.e,s.x,s.help),any:s.any}));
+// lines without a blank are kept as pre and post, so that Classes 11 and 12 show the whole written method
+const short=st=>{const w=[];let pre=[];for(const s of st){if(!hasBlank(s.e)){if(s.e)pre.push(s.e);continue}w.push({...W(s.e,s.x,s.help),any:s.any,pre});pre=[]}if(w.length)w.at(-1).post=pre;return w};
 // Problem with typed answer, and problem with options. w is the short exam method.
 const stp=l=>l.map(s=>Array.isArray(s)?S(...s):s),wr=o=>o.w?{...o,w:o.w.map(l=>Array.isArray(l)?W(...l):l)}:o;
 const prob=(q,ans,a,steps,o={})=>{steps=stp(steps);return{q,ans,a,steps,w:short(steps),...wr(o)}};
 const ask=(q,o,r,steps,why,x={})=>{steps=stp(steps);return{q,o,r,a:o[r],why,steps,w:short(steps),...wr(x)}};
-const chapter=(id,title,cls,no,intro,lessons,x={})=>startChapter({id,title,intro:`Hi, I’m Tara! ${intro} In each lesson you guess, play, see problems solved, learn the exam way, and then try on your own.`,note:`Your progress is saved in this browser. These are original lessons on the same topic as chapter ${no} of the NCERT Class ${cls} maths book. They are not made or approved by NCERT.`,lessons,...x});
+const chapter=(id,title,cls,no,intro,lessons,x={})=>startChapter({id,full:cls>10,title,intro:`Hi, I’m Tara! ${intro} In each lesson you guess, play, see problems solved, learn the exam way, and then try on your own.`,note:`Your progress is saved in this browser. These are original lessons on the same topic as chapter ${no} of the NCERT Class ${cls} maths book. They are not made or approved by NCERT.`,lessons,...x});
 // Pictures
 const svg=(w,h,b,l)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}" style="max-width:${Math.round(w*1.35)}px;margin:8px 0">${b}</svg>`;
 const tx=(x,y,s,z=16,c='var(--ink)',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${z}" font-weight="700" fill="${c}">${s}</text>`;
@@ -57,3 +58,5 @@ const pl=(c,v='x')=>{const n=c.length-1,s=c.map((k,i)=>{const e=n-i,a=Math.abs(k
 const pq=(q,ans,steps,o)=>prob(q,ans,ans.replace(/\[(−?[\d.]+)\]/g,'$1'),steps,o);
 // two circles that overlap; on lists the coloured parts: a, b (both), c, o (outside)
 const venn=(a,b,c,on='',o='',n=['A','B'])=>{const f=k=>on.includes(k)?F1:'var(--bg)',s='stroke="var(--edge)" stroke-width="3"';return svg(290,170,`<rect x="6" y="6" width="278" height="158" rx="8" fill="${f('o')}" ${s}/><path d="M145 37A60 60 0 1 0 145 134A60 60 0 0 1 145 37Z" fill="${f('a')}" ${s}/><path d="M145 37A60 60 0 0 1 145 134A60 60 0 0 1 145 37Z" fill="${f('b')}" ${s}/><path d="M145 37A60 60 0 1 1 145 134A60 60 0 0 0 145 37Z" fill="${f('c')}" ${s}/>`+[[85,90,a,'a'],[145,90,b,'b'],[205,90,c,'c'],[258,150,o,'o']].map(([x,y,t,k])=>tx(x,y,t,17,on.includes(k)?'#14213d':'var(--ink)')).join('')+tx(48,34,n[0],16)+tx(242,34,n[1],16),`two overlapping circles ${n[0]} and ${n[1]}`)};
+// Matrix: rows of numbers or texts; with bl = true every number is a blank. dt = straight bars for a determinant
+const mt=(r,bl,bar)=>`<span class="mx${bar?' dt2':''}">${r.map(q=>`<span>${q.map(v=>`<span>${typeof v==='number'?(bl?`[${m(v)}]`:m(v)):v}</span>`).join('')}</span>`).join('')}</span>`,dt=r=>mt(r,0,1);

@@ -127,3 +127,4 @@ button.ear{flex:none;width:58px;height:58px;padding:0;border-radius:50%;display:
 .pvt{margin:auto;border-collapse:collapse;font-size:28px;font-weight:700}.pvt th{font-size:14px;font-weight:600;color:var(--soft);padding:3px 0}.pvt td{width:42px;height:46px;text-align:center;border:2px solid var(--rule)}
 .key{margin:8px 0 0;text-align:center;font-weight:700;font-size:20px}
 .card>svg{display:block;margin-left:auto!important;margin-right:auto!important}
+.mx{display:inline-table;vertical-align:middle;border-collapse:separate;border-spacing:6px 2px;margin:4px 3px;border-left:2.5px solid;border-right:2.5px solid;border-radius:9px}.mx.dt2{border-radius:0}.mx>span{display:table-row}.mx>span>span{display:table-cell;text-align:center;vertical-align:middle;padding:2px 3px;min-width:18px}.mx .blank{width:56px}

@@ -31,7 +31,9 @@ return{tipOf,hintOf,kindOf,idOf,helpFor}})();
 const say=(m,h)=>`<div class="say"><div>${face(m)}</div><div aria-live="polite">${h}</div></div>`;
 const stepHtml=(s,i,blank)=>`<h3>Step ${i+1}. ${T(s.t)}</h3><p>${T(s.x)}</p>${s.pic||''}<p class="eq">${T(s.e,blank)}</p>`;
 // p.w is the short written method: lines {e: what to write, x: why, help, soft?}
-const book=(w,live)=>`<div class="book">${w.map(l=>`<div><p class="eq">${T(l.e)}</p><small>${T(l.x)}</small></div>`).join('')}${live||''}</div>`;
+let FULL=false;
+ const given=a=>FULL&&a?a.map(e=>`<div><p class="eq">${T(e)}</p></div>`).join(''):'';
+ const book=(w,live)=>`<div class="book">${w.map(l=>`${given(l.pre)}<div><p class="eq">${T(l.e)}</p><small>${T(l.x)}</small></div>${given(l.post)}`).join('')}${live||''}</div>`;
 /* Answer boxes outside the lessons. ans holds [n] for every box.
    near: 1 lets a rounded answer count when it is within 1%; a list gives each box its own limit instead.
    any: the first so many boxes may be filled in any order. q is the question: if it asks for lowest terms, an equal fraction is not enough. */
@@ -53,7 +55,7 @@ const reasons=(C,w)=>{if(!w)return;const why=(i,t)=>{const o=w[i]||{};return o[t
 const landed=p=>{let h=location.hash.slice(1);try{const w=(localStorage.getItem('maths:go')||'').split('#');localStorage.setItem('maths:go','');if(!h&&w[0]===p)h=w[1]}catch(e){}return h||''};
 document.addEventListener('click',e=>{const m=e.target.closest?.('a[href]')?.getAttribute('href').match(/^(path|exams|applied|guide)\.html#(.+)$/);if(m)try{localStorage.setItem('maths:go',m[1]+'#'+m[2])}catch(x){}});
 const stages=['Think first','Play','See how it is solved','Solve it together','The exam way','Your turn','Remember'];
-function startChapter(C){
+function startChapter(C){FULL=!!C.full;
  T.raw=C.raw;if(C.keys)T.keys=C.keys;const KEY='maths:'+C.id,app=$('app');let S={l:-1,s:0,done:{},got:{}},V={};S.got??={};
  try{const o=JSON.parse(localStorage.getItem(KEY)),p=!o&&C.old&&JSON.parse(localStorage.getItem('maths:'+C.old)); // C.old: carry finished lessons over from an earlier version
   if(o&&o.done)S={...S,...o};else if(p&&p.done)C.keep.forEach(i=>{if(p.done[i])S.done[i]=1})}catch(e){}
@@ -102,7 +104,7 @@ function startChapter(C){
  // V.n 0 is the worked example; 1 and 2 are the student's own
  function exam(){const E=L().exam;V.n??=0;if(!V.p){V.p=V.n?fresh(S.l,E.make||L().make,V.n-1):E.ex||L().examples.at(-1);V.k=V.n?0:1}const p=V.p,w=p.w,all=V.k>=w.length;
   app.innerHTML=(V.n?`<h2>Write it yourself: ${V.n} of 2</h2>`:`<h2>The exam way</h2>${say('happy',`<p>${T(E.say)}</p>`)}<ol class="rule">${E.rule.map(r=>`<li>${T(r)}</li>`).join('')}</ol><h3>Watch me write one</h3>`)+`<p class="q">${T(p.q)}</p>${p.pic||''}`+
-  (V.n&&!all?`<form id="fm">${book(w.slice(0,V.k),`<div class="now"><p class="eq">${T(w[V.k].e,true)}</p></div>`)}<div class="row"><button class="b go">Check this line</button></div><div id="msg"></div></form>`:book(w.slice(0,V.k)))+
+  (V.n&&!all?`<form id="fm">${book(w.slice(0,V.k),given(w[V.k].pre)+`<div class="now"><p class="eq">${T(w[V.k].e,true)}</p></div>`)}<div class="row"><button class="b go">Check this line</button></div><div id="msg"></div></form>`:book(w.slice(0,V.k)))+
   (all?say('happy',`<p>${V.n?'That is all you write in the exam. ':''}<b>Answer:</b> ${T(p.a)}</p>`):'')+(all&&V.n<2?`<div class="row"><button class="b go" data-do="more">${V.n?'Next problem':'Now let me try'}</button></div>`:!all&&!V.n?'<div class="row"><button class="b go" data-do="step">Write the next line</button></div>':'')+nav(all&&V.n>=2,'Continue','Leave this for later');focusBlank()}
  const focusBlank=()=>{if(V.typed)$('x0')?.focus()};
  const answer=p=>p.o?`<div class="row">${p.o.map((o,i)=>`<button class="b" data-o="${i}">${T(o)}</button>`).join('')}</div>`:`<form id="fa"><p class="eq">${T(p.ans,true)}</p><div class="row"><button class="b go">Check</button></div></form>`;
