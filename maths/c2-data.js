@@ -1,6 +1,6 @@
 /* Class 2: tally marks and charts */
 {
-const ty=n=>{const g=Math.floor(n/5),r=n%5;return svg(Math.max(60,g*62+r*13+20),56,upto(g,i=>upto(4,j=>ln(12+i*62+j*11,8,12+i*62+j*11,48,'var(--ink)',4)).join('')+ln(5+i*62,42,52+i*62,14,'#b8474a',4)).join('')+upto(r,j=>ln(14+g*62+j*11,8,14+g*62+j*11,48,'var(--ink)',4)).join(''),`tally marks`).replace('style="','style="height:52px;width:auto;')};
+const ty=n=>{const g=Math.floor(n/5),r=n%5;return svg(Math.max(60,g*62+r*13+20),56,upto(g,i=>upto(4,j=>ln(12+i*62+j*11,8,12+i*62+j*11,48,'var(--ink)',4)).join('')+ln(5+i*62,42,52+i*62,14,'#b8474a',4)).join('')+upto(r,j=>ln(14+g*62+j*11,8,14+g*62+j*11,48,'var(--ink)',4)).join(''),`tally marks`).replace(/style="[^"]*"/,`style="width:${Math.max(60,g*62+r*13+20)}px;max-width:100%;margin:6px auto"`)};
 const FR=[['Mango','🥭'],['Banana','🍌'],['Apple','🍎'],['Grapes','🍇'],['Orange','🍊']],rows=()=>{const t=pick2(FR,4),k=pick2([1,2,3,4,5,6,7,8],4);return t.map((x,i)=>[...x,k[i]])};
 kid('c2-data','Data Handling','What do your friends like best? Ask, count and draw it.',[
 kl('Counting with tally marks',[[ty(3),'You ask your friends about fruit. For each answer, draw one line. Here are 3.'],[ty(5),'The fifth line goes <b>across</b>. Now it is a bundle of 5. Easy to see!'],[ty(12),'5, 10, and 2 more: <b>12</b>.']],
